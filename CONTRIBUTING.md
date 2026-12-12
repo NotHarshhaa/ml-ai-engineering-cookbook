@@ -52,6 +52,8 @@ Each notebook follows a consistent 10-step learning structure wherever applicabl
 
 ## 🛠️ Development Workflow
 
+You need Python 3.11 or newer.
+
 ### 1. Fork & Clone
 
 ```bash
@@ -85,15 +87,30 @@ Launch Jupyter locally:
 jupyter notebook
 ```
 
+Before you commit:
+
+```bash
+# 1. Run the notebook you changed from top to bottom
+pip install nbclient
+python scripts/run_notebooks.py "10-*/03*"
+
+# 2. Regenerate the README_<notebook>.md walkthroughs (never edit them by hand)
+python scripts/generate_walkthroughs.py
+
+# 3. Run the automated checks
+python -m unittest discover --start-directory tests
+```
+
 Make sure any modified or new notebook executes cleanly without unhandled exceptions. If a notebook requires specialized hardware (e.g., a CUDA GPU) or paid cloud API keys, provide safe mock fallbacks or clearly documented instructions for Google Colab.
 
 ---
 
 ## 🎨 Code Style & Standards
 
-- **Valid JSON & Clean Metadata**: Ensure Jupyter notebooks (`.ipynb`) have clean execution counts and are valid nbformat 4.
+- **Valid JSON & Clean Metadata**: Ensure Jupyter notebooks (`.ipynb`) are saved without outputs (**Edit → Clear All Outputs**) and are valid nbformat 4.
 - **Self-Contained**: Use public dataset URLs or library-bundled datasets from the `datasets/` reference.
 - **Python Conventions**: Follow PEP 8 guidelines for code clarity.
+- **Catch Specific Errors**: Write `except ImportError:` (or `OSError` for downloads), not `except Exception:` — a broad `except` also hides real bugs in the cell.
 - **Graceful Fallbacks**: For external services (e.g., LLM APIs, GPU inference), provide offline mock examples or fallback explanations when keys/hardware are unavailable.
 
 ---

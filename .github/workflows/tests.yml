@@ -28,3 +28,29 @@ jobs:
 
       - name: Run unit tests
         run: python -m unittest discover --start-directory tests --verbose
+
+  # Parsing a notebook does not prove that it works, so also execute the ones that
+  # need no GPU, no downloads and no large libraries.
+  run-light-notebooks:
+    name: Run light notebooks
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install the libraries these notebooks use
+        run: >-
+          python -m pip install numpy pandas scipy matplotlib seaborn pydantic
+          "scikit-learn>=1.8" fastapi httpx nbclient ipykernel
+
+      - name: Run the notebooks
+        run: >-
+          python scripts/run_notebooks.py "02-*/01*" "02-*/02*" "02-*/04*"
+          "11-*" "12-*/03*" "13-*" "14-*/04*" "16-*"

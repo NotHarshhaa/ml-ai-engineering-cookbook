@@ -2,7 +2,7 @@
 
 **A hands-on collection of Jupyter Notebooks to learn, experiment with, and master Machine Learning and AI Engineering, from fundamentals to production-ready implementations.**
 
-[![Python](https://img.shields.io/badge/Python-3.10%2B-blue?logo=python&logoColor=white)](https://www.python.org/)
+[![Python](https://img.shields.io/badge/Python-3.11%2B-blue?logo=python&logoColor=white)](https://www.python.org/)
 [![Jupyter](https://img.shields.io/badge/Jupyter-Notebooks-orange?logo=jupyter&logoColor=white)](https://jupyter.org/)
 [![Google Colab](https://img.shields.io/badge/Google%20Colab-Ready-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/NotHarshhaa/ml-ai-engineering-cookbook)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -72,7 +72,7 @@ The repository is organized into progressive learning modules.
 | 08 | [Natural Language Processing](08-natural-language-processing/) | Tokenization, Embeddings, RNN, LSTM, Attention | ✅ Complete |
 | 09 | [Transformers & LLMs](09-transformers-and-llms/) | Transformers, Self-Attention, GPT, BERT, Pretraining | ✅ Complete |
 | 10 | [Generative AI Engineering](10-generative-ai/) | Prompt Engineering, RAG, Vector Databases | ✅ Complete |
-| 11 | [Agentic AI Engineering](11-agentic-ai/) | AI Agents, Tool Calling, LangGraph, MCP, Multi-Agent Systems | ✅ Complete |
+| 11 | [Agentic AI Engineering](11-agentic-ai/) | AI Agents, Tool Calling, LangGraph, Multi-Agent Systems | ✅ Complete |
 | 12 | [MLOps Engineering](12-mlops/) | MLflow, Experiment Tracking, Model Registry, ML Pipelines | ✅ Complete |
 | 13 | [LLMOps & AI Evaluation](13-llmops-and-evaluation/) | LLM Evaluation, Guardrails, Tracing, AI Observability | ✅ Complete |
 | 14 | [AI Infrastructure](14-ai-infrastructure/) | GPU Computing, Quantization, vLLM, Model Serving | ✅ Complete |
@@ -100,15 +100,17 @@ Each notebook follows a consistent learning approach wherever applicable:
 
 ### Option 1: Google Colab (no installation)
 
-1. Open [Google Colab](https://colab.research.google.com/).
-2. Select **File → Open notebook → GitHub**.
-3. Paste the repository path `NotHarshhaa/ml-ai-engineering-cookbook`.
-4. Select the notebook you want to practice.
-5. Run the cells and start experimenting.
+Every notebook starts with an **Open in Google Colab** link. Click it, run the cells, and start experimenting.
 
-You can also open any notebook directly by replacing `github.com` with `colab.research.google.com/github` in its URL.
+Colab may have older library versions than these notebooks expect. If a cell fails because of a missing or old package, run this in a new cell and restart the runtime:
+
+```python
+%pip install -U scikit-learn mlflow langchain langgraph
+```
 
 ### Option 2: Run locally
+
+You need **Python 3.11 or newer**.
 
 ```bash
 # Clone the repository
@@ -129,7 +131,18 @@ pip install -r requirements.txt
 jupyter notebook
 ```
 
-> **Note:** Later modules (LLMs, fine-tuning, vLLM) need heavy dependencies and a GPU. Where this applies, the notebook lists its own extra requirements and is best run on Colab.
+> **Note:** Every notebook runs on a normal CPU. A few cells show tools that need an NVIDIA GPU (vLLM, bitsandbytes) or are very large (CrewAI); without them the cell prints the usage pattern instead. To try them, see [requirements-optional.txt](requirements-optional.txt).
+
+### Check that everything works
+
+```bash
+# Fast checks (no extra packages needed)
+python -m unittest discover --start-directory tests
+
+# Run one module from top to bottom
+pip install nbclient
+python scripts/run_notebooks.py "02-*"
+```
 
 ## 🛠️ Technologies & Frameworks
 
@@ -139,14 +152,14 @@ jupyter notebook
 | Notebook Environment | Jupyter, Google Colab |
 | Data Processing | NumPy, Pandas |
 | Visualization | Matplotlib, Seaborn |
-| Machine Learning | Scikit-learn, XGBoost |
-| Deep Learning | PyTorch, TensorFlow |
-| NLP | NLTK, spaCy, Hugging Face |
+| Machine Learning | Scikit-learn |
+| Deep Learning | PyTorch |
+| NLP | NLTK, Gensim, Hugging Face |
 | Generative AI | Hugging Face Transformers, LangChain, LangGraph |
-| Vector Databases | FAISS, ChromaDB, Qdrant |
-| MLOps | MLflow, DVC |
-| LLMOps | LangSmith, Langfuse, Arize Phoenix |
-| Model Serving | FastAPI, Ollama, vLLM |
+| Vector Databases | FAISS, ChromaDB |
+| MLOps | MLflow |
+| LLMOps | Langfuse, OpenTelemetry, Prometheus |
+| Model Serving | FastAPI, vLLM |
 
 *Tools and frameworks are introduced progressively as the modules evolve.*
 
@@ -172,14 +185,17 @@ ml-ai-engineering-cookbook/
 ├── 15-fine-tuning/
 ├── 16-end-to-end-projects/
 │
-├── datasets/
+├── datasets/                   # where each dataset comes from
+├── scripts/                    # run notebooks, regenerate walkthroughs
+├── tests/                      # automated checks, also run by GitHub Actions
 ├── requirements.txt
+├── requirements-optional.txt   # GPU-only and very large extras
 ├── CONTRIBUTING.md
 ├── LICENSE
 └── README.md
 ```
 
-Each module contains its own notebooks and supporting resources.
+Each module contains its notebooks and one `README_<notebook>.md` walkthrough per notebook. The walkthroughs are generated from the notebooks, so edit the notebook and run `python scripts/generate_walkthroughs.py`.
 
 ## 💡 Learning Philosophy
 

@@ -73,6 +73,45 @@ class MiniPipelineTests(unittest.TestCase):
         self.assertEqual(first, {"result": 6})
         self.assertEqual(second, {"result": 8})
 
+    def test_unchanged_step_is_read_from_the_cache(self):
+        calls = []
+
+        def double(value):
+            calls.append(value)
+            return value * 2
+
+        self.pipeline.add_node("double", double, inputs=["value"], outputs=["result"])
+        self.pipeline.run("result", value=3)
+        self.pipeline.run("result", value=3)
+
+        self.assertEqual(calls, [3])
+
+    def test_changing_the_code_of_a_step_invalidates_its_cache(self):
+        self.pipeline.add_node(
+            "step", lambda value: value * 2, inputs=["value"], outputs=["result"]
+        )
+        self.assertEqual(self.pipeline.run("result", value=3), {"result": 6})
+
+        # Same name and same input, but the function is different now.
+        self.pipeline.add_node(
+            "step", lambda value: value * 10, inputs=["value"], outputs=["result"]
+        )
+        self.assertEqual(self.pipeline.run("result", value=3), {"result": 30})
+
+    def test_nodes_run_in_dependency_order_not_insertion_order(self):
+        self.pipeline.add_node("last", lambda b: b + 1, inputs=["b"], outputs=["c"])
+        self.pipeline.add_node("first", lambda: 1, outputs=["a"])
+        self.pipeline.add_node("middle", lambda a: a * 10, inputs=["a"], outputs=["b"])
+
+        self.assertEqual(self.pipeline.run("c"), {"c": 11})
+
+    def test_cycle_raises_a_clear_error(self):
+        self.pipeline.add_node("a", lambda y: y, inputs=["y"], outputs=["x"])
+        self.pipeline.add_node("b", lambda x: x, inputs=["x"], outputs=["y"])
+
+        with self.assertRaisesRegex(ValueError, "cycle"):
+            self.pipeline.run("x")
+
 
 if __name__ == "__main__":
     unittest.main()

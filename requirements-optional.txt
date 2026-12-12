@@ -1,0 +1,13 @@
+# Extras for the cells that only print a usage pattern when the library is missing.
+# You can finish every notebook WITHOUT these. Install one at a time, for example:
+#   pip install crewai
+
+# Multi-agent framework (Module 11)
+crewai
+
+# Production guardrails (Module 13)
+guardrails-ai
+
+# Need an NVIDIA GPU with CUDA (Modules 14-15) - vLLM runs on Linux only
+bitsandbytes
+vllm ; sys_platform == "linux"

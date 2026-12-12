@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Secrets: never commit API keys
+.env
+
+# Files that the notebooks create when you run them
+data/
+mlruns/
+mlartifacts/
+mlflow.db*
+minimlf.json
+pipeline_cache/
+pipeline_metrics.jsonl
+chroma_db/
+*.pt
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store

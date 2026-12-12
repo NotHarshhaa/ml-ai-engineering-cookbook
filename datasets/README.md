@@ -13,12 +13,12 @@ Most notebooks in this cookbook fetch their data **live from public sources** at
 | California Housing | Modules 03, 04 | `sklearn.datasets.fetch_california_housing`                                                  |
 | Digits (8x8)  | Module 05 | `sklearn.datasets.load_digits`                                                                      |
 | MNIST         | Module 07 | `torchvision.datasets.MNIST` (auto-downloads on first use)                                          |
-| CIFAR-10      | Module 07 | `torchvision.datasets.CIFAR10` (auto-downloads on first use)                                        |
+| CIFAR-10      | Module 07 | `torchvision.datasets.CIFAR10` (set `DOWNLOAD_CIFAR = True` in the notebook)                                 |
 | ImageNet sample | Module 07 | `https://raw.githubusercontent.com/pytorch/hub/master/images/dog.jpg`                             |
-| COCO class names | Module 07 | inline list in the notebook                                                                       |
-| IMDB          | Module 08 | `datasets.load_dataset("imdb")` (auto-downloads on first use)                                       |
-| GLUE SST-2    | Module 09 | `datasets.load_dataset("glue", "sst2")` (auto-downloads on first use)                               |
-| Tiny Shakespeare | Module 09 | `https://raw.githubusercontent.com/karpathy/char-rnn/master/data/tinyshakespeare.txt`            |
+| COCO class names | Module 07 | `weights.meta["categories"]` from torchvision                                                                     |
+| IMDB          | Module 08 | `datasets.load_dataset("stanfordnlp/imdb")` (auto-downloads on first use)                                       |
+| GLUE SST-2    | Module 09 | `datasets.load_dataset("nyu-mll/glue", "sst2")` (auto-downloads on first use)                               |
+| Tiny Shakespeare | Module 09 | `https://raw.githubusercontent.com/karpathy/char-rnn/master/data/tinyshakespeare/input.txt`            |
 
 All `torchvision.datasets.MNIST/CIFAR10`, `datasets.load_dataset`, and
 `transformers.AutoTokenizer.from_pretrained` calls download to a local cache
